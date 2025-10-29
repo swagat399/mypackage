@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling >=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mypackage"
+version = "0.1.0"
+description = "One-line description."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Your Name" }]
+keywords = ["example", "packaging"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+]
+
+[project.urls]
+Homepage = "https://github.com/<you>/mypackage"
+Issues = "https://github.com/<you>/mypackage/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mypackage"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/mypackage",
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+]
